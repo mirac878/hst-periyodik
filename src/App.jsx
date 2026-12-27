@@ -232,6 +232,12 @@ function Layout() {
   </>;
 }
 
+function openLink(navigate, value) {
+  const link = (value || '').trim().replace(/^(https?:\/\/)?(www\.)?hstperiyodik\.com(?=[\/?#]|$)/i, '');
+  if (/^(https?:|tel:|mailto:)/i.test(link)) { window.location.href = link; return; }
+  navigate(link.startsWith('/') ? link : `/${link}`);
+}
+
 function HeroSlider() {
   const { data: slides, loading } = useSupabase('hero_slides', { order: 'order_index' });
   const [idx, setIdx] = useState(0);
@@ -246,7 +252,7 @@ function HeroSlider() {
       <div style={{maxWidth:800,textAlign:"center",padding:"0 36px",transform:i===idx?"translateY(0)":"translateY(20px)",transition:"all .8s ease .2s",opacity:i===idx?1:0}}>
         <h1 style={{fontSize:"clamp(32px,5vw,56px)",color:"#fff",lineHeight:1.15,marginBottom:20}}>{s.title}</h1>
         {s.subtitle&&<p style={{fontSize:18,color:"rgba(255,255,255,.75)",lineHeight:1.7,marginBottom:32,maxWidth:600,margin:"0 auto 32px"}}>{s.subtitle}</p>}
-        {s.button_text&&<button className="btn btn-white" onClick={()=>navigate(s.button_link||"/")}>{s.button_text} →</button>}
+        {s.button_text&&<button className="btn btn-white" onClick={()=>openLink(navigate, s.button_link)}>{s.button_text} →</button>}
       </div>
     </div>))}
     <div style={{position:"absolute",bottom:32,left:"50%",transform:"translateX(-50%)",display:"flex",gap:10,zIndex:10}}>{slides.map((_,i)=><div key={i} onClick={()=>goTo(i)} style={{width:i===idx?32:10,height:10,borderRadius:5,background:i===idx?"#fff":"rgba(255,255,255,.4)",cursor:"pointer",transition:"all .3s"}}/>)}</div>
