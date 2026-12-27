@@ -629,11 +629,21 @@ function QuotePage() {
 
 function ContactPage() {
   const { data: contact } = useSupabase('contact_info', { single: true });
+  const [fm, setFm] = useState({ name: '', email: '', phone: '', message: '' });
+  const field = (key) => ({ name: key, value: fm[key], onChange: (e) => setFm((p) => ({ ...p, [key]: e.target.value })) });
+  const send = (e) => {
+    e.preventDefault();
+    const lines = ['*İletişim Formu — HST*', '', `Ad Soyad: ${fm.name.trim()}`];
+    if (fm.phone.trim()) lines.push(`Telefon: ${fm.phone.trim()}`);
+    if (fm.email.trim()) lines.push(`E-posta: ${fm.email.trim()}`);
+    lines.push('', fm.message.trim());
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+  };
   return <div style={{paddingTop:72}}><section className="section"><div className="container">
     <FadeIn><div className="section-label">İletişim</div></FadeIn>
     <FadeIn delay={.1}><h1 className="section-title" style={{marginBottom:40}}>Bize Ulaşın</h1></FadeIn>
     <div className="contact-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28}}>
-      <FadeIn delay={.15}><div className="card" style={{padding:28}}><h3 style={{fontSize:18,marginBottom:16,color:C.navy}}>Mesaj Gönderin</h3><div style={{display:"flex",flexDirection:"column",gap:12}}><input placeholder="Ad Soyad"/><input placeholder="E-posta"/><input placeholder="Telefon"/><textarea rows={4} placeholder="Mesajınız" style={{resize:"vertical"}}/><button className="btn btn-primary" style={{width:"100%",justifyContent:"center"}}>Gönder</button></div></div></FadeIn>
+      <FadeIn delay={.15}><div className="card" style={{padding:28}}><h3 style={{fontSize:18,marginBottom:16,color:C.navy}}>Mesaj Gönderin</h3><form onSubmit={send} style={{display:"flex",flexDirection:"column",gap:12}}><input placeholder="Ad Soyad" autoComplete="name" required {...field('name')}/><input type="email" placeholder="E-posta" autoComplete="email" {...field('email')}/><input type="tel" placeholder="Telefon" autoComplete="tel" {...field('phone')}/><textarea rows={4} placeholder="Mesajınız" required style={{resize:"vertical"}} {...field('message')}/><button type="submit" className="btn btn-primary" style={{width:"100%",justifyContent:"center"}}>WhatsApp ile Gönder</button></form></div></FadeIn>
       <FadeIn delay={.25}><div style={{display:"flex",flexDirection:"column",gap:14}}>
         <div className="card" style={{padding:"18px 22px"}}><div style={{fontSize:11,fontWeight:800,color:C.orange,letterSpacing:1.5,marginBottom:4}}>TELEFON</div><div style={{fontWeight:700,fontSize:15}}>{contact?.phone}</div></div>
         <div className="card" style={{padding:"18px 22px"}}><div style={{fontSize:11,fontWeight:800,color:C.orange,letterSpacing:1.5,marginBottom:4}}>E-POSTA</div><div style={{fontWeight:700,fontSize:13}}>{contact?.email}</div></div>
