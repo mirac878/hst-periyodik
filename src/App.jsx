@@ -85,7 +85,7 @@ function usePageSeo({ title, description, path = '/', image, noindex = false, sc
         email: 'miracnecmihasturk@gmail.com',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'İnönü Mah. Alparslan Türkeş Blv. Ilgaz Sok. Saray Apt',
+          streetAddress: 'İnönü Mahallesi, Merkez/Kastamonu',
           addressLocality: 'Kastamonu',
           addressCountry: 'TR'
         },
